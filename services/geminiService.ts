@@ -70,8 +70,8 @@ export const analyzePapers = async (
   customInstructions: string
 ): Promise<string> => {
 
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-  console.log("API KEY:", import.meta.env.VITE_GEMINI_API_KEY);
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (import.meta.env as any).API_KEY;
+  console.log("API KEY:", apiKey);
 
   if (!apiKey) {
     throw new Error("Missing Gemini API Key.");
